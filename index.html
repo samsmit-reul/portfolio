@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahimbisibwe Samuel | Security & IT Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header - Security Theme */
+        header {
+            background: linear-gradient(135deg, #0a1a2e 0%, #1a3a5c 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        header::before {
+            content: "🔒";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.08;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .profile-badge {
+            width: 120px;
+            height: 120px;
+            background: #2a5298;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            border: 4px solid #ffd700;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #0a1a2e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: #0d2b42;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .contact-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .contact-bar a:hover {
+            color: #ffd700;
+        }
+
+        /* Sections */
+        section {
+            padding: 50px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #0a1a2e;
+            border-left: 5px solid #ffd700;
+            padding-left: 15px;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid #2a5298;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            transition: transform 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            color: #1a3a5c;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffd700;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .skill-card li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .skill-card li:before {
+            content: "✓";
+            color: #2a5298;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Experience */
+        .job {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 4px solid #2a5298;
+        }
+
+        .job h3 {
+            color: #0a1a2e;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            color: #2a5298;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .job-date {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .job ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .job li {
+            margin-bottom: 5px;
+        }
+
+        /* Education */
+        .edu-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .edu-item h3 {
+            color: #1a3a5c;
+            margin-bottom: 5px;
+        }
+
+        .edu-date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .cert-item .icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Languages */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .lang-item {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .lang-name {
+            font-weight: bold;
+            color: #1a3a5c;
+        }
+
+        .lang-level {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .contact-card .icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1a2e;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .contact-bar a { display: inline-block; margin: 5px 10px; }
+            section h2 { font-size: 1.5rem; }
+        }
+
+        /* Print styles for PDF */
+        @media print {
+            .contact-bar, footer { background: #eee; color: black; }
+            body { background: white; }
+            .skill-card, .job, .edu-item { box-shadow: none; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="profile-badge">
+            👨‍💻
+        </div>
+        <h1>Ahimbisibwe Samuel</h1>
+        <p>Security Operations | IT Support | Control Room Specialist</p>
+        <span class="badge">🔒 Available for Immediate Start</span>
+    </div>
+</header>
+
+<div class="contact-bar">
+    <div class="container">
+        <a href="mailto:sire.ke.sam@gmail.com">📧 sire.ke.sam@gmail.com</a>
+        <a href="tel:+256788588152">📞 +256 788 588 152</a>
+        <a href="#">📍 Kireka, Wakiso, Uganda</a>
+        <a href="#">📄 Download CV (PDF)</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Professional Summary -->
+    <section>
+        <h2>Professional Summary</h2>
+        <div class="summary-box">
+            <p style="font-size: 1.1rem;">Detail-oriented <strong>Security and IT professional</strong> with a Bachelor's degree in Information Technology and over 3 years of experience in <strong>control room operations, electronic surveillance, and system monitoring</strong>. Highly observant, disciplined, and capable of working under pressure with minimal supervision. Proven ability to respond to incidents, maintain accurate records, and ensure 24/7 operational security.</p>
+        </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section>
+        <h2>Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Security Operations</h3>
+                <ul>
+                    <li>CCTV Monitoring</li>
+                    <li>Access Control Systems</li>
+                    <li>Intrusion Detection</li>
+                    <li>Incident Response</li>
+                    <li>Emergency Procedures</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li>System Monitoring</li>
+                    <li>IT Troubleshooting</li>
+                    <li>Data Management</li>
+                    <li>Report Writing</li>
+                    <li>Microsoft Office</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Soft Skills</h3>
+                <ul>
+                    <li>High Attention to Detail</li>
+                    <li>Discipline & Integrity</li>
+                    <li>Works Under Pressure</li>
+                    <li>Team Collaboration</li>
+                    <li>Quick Decision Making</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Control Room</h3>
+                <ul>
+                    <li>24/7 Shift Operations</li>
+                    <li>Log Keeping</li>
+                    <li>System Health Monitoring</li>
+                    <li>Alarm Response</li>
+                    <li>Radio Communication</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section>
+        <h2>Work Experience</h2>
+        
+        <div class="job">
+            <h3>Data Entrant Clerk & IT Support Staff</h3>
+            <div class="job-title">BMR – Luzira, Kampala</div>
+            <div class="job-date">August 2025 – Present</div>
+            <ul>
+                <li>Monitor and maintain electronic systems, ensuring uninterrupted 24/7 operations</li>
+                <li>Respond promptly to system alerts and technical incidents</li>
+                <li>Maintain accurate logs and reports of daily activities and system performance</li>
+                <li>Collaborate with security and IT teams to resolve issues quickly</li>
+                <li>Ensure data integrity and system security protocols are followed</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <h3>IT Support & Data Management</h3>
+            <div class="job-title">Uganda Baati Limited – Bulisa District</div>
+            <div class="job-date">February 2024 – August 2025</div>
+            <ul>
+                <li>Supported system monitoring and maintained operational documentation</li>
+                <li>Trained staff on system usage and security protocols</li>
+                <li>Ensured data consistency and system reliability across project operations</li>
+                <li>Responded to technical issues and coordinated with teams for resolution</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <h3>Enumerator</h3>
+            <div class="job-title">UBOS National Census 2024 – Kampala</div>
+            <div class="job-date">April 2024 – June 2024</div>
+            <ul>
+                <li>Collected and validated field data using digital tools with high accuracy standards</li>
+                <li>Ensured confidentiality and security of collected information</li>
+                <li>Submitted timely reports for district-level aggregation</li>
+                <li>Worked under pressure to meet strict deadlines</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <h3>IT Support Assistant</h3>
+            <div class="job-title">Sena Computer Services</div>
+            <div class="job-date">November 2023 – January 2024</div>
+            <ul>
+                <li>Provided IT support and maintained service documentation</li>
+                <li>Assisted in troubleshooting and system maintenance</li>
+                <li>Developed attention to detail in technical problem-solving</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+        <h2>Education & Qualifications</h2>
+        <div class="edu-item">
+            <h3>Bachelor of Information Technology</h3>
+            <p>Victoria University, Kampala | 2019 – 2023</p>
+            <p><strong>Second Class Honours (Upper Division)</strong></p>
+        </div>
+        <div class="edu-item">
+            <h3>Uganda Advanced Certificate of Education (UACE)</h3>
+            <p>St. John Fisher Secondary School, Ibanda | 2016 – 2017</p>
+        </div>
+        <div class="edu-item">
+            <h3>Uganda Certificate of Education (UCE)</h3>
+            <p>Mbarara Army Boarding Secondary School | 2012 – 2015</p>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section>
+        <h2>Certifications & Training</h2>
+        <div class="cert-grid">
+            <div class="cert-item">
+                <span class="icon">📹</span>
+                <strong>CCTV Operations</strong>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Surveillance monitoring</p>
+            </div>
+            <div class="cert-item">
+                <span class="icon">🖥️</span>
+                <strong>IT Support</strong>
+                <p style="font-size: 0.8rem; margin-top: 5px;">System maintenance</p>
+            </div>
+            <div class="cert-item">
+                <span class="icon">📊</span>
+                <strong>Data Management</strong>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Quality assurance</p>
+            </div>
+            <div class="cert-item">
+                <span class="icon">🔒</span>
+                <strong>Security Awareness</strong>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Access control</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages -->
+    <section>
+        <h2>Languages</h2>
+        <div class="lang-grid">
+            <div class="lang-item"><span class="lang-name">English</span><br><span class="lang-level">Fluent (Read, Write, Speak)</span></div>
+            <div class="lang-item"><span class="lang-name">Rukiga / Runyankole</span><br><span class="lang-level">Fluent (Native)</span></div>
+            <div class="lang-item"><span class="lang-name">Kiswahili</span><br><span class="lang-level">Proficient</span></div>
+            <div class="lang-item"><span class="lang-name">Luganda</span><br><span class="lang-level">Proficient</span></div>
+        </div>
+    </section>
+
+    <!-- Key Attributes for Security Role -->
+    <section>
+        <h2>Security Role Attributes</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Shift Work Ready</h3>
+                <ul>
+                    <li>Available for night shifts</li>
+                    <li>Weekend availability</li>
+                    <li>Public holiday work</li>
+                    <li>12-hour shift capable</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Emergency Response</h3>
+                <ul>
+                    <li>Quick incident assessment</li>
+                    <li>Calm under pressure</li>
+                    <li>Clear radio communication</li>
+                    <li>Report writing under stress</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Physical & Mental</h3>
+                <ul>
+                    <li>High alertness levels</li>
+                    <li>Excellent observation skills</li>
+                    <li>Memory retention</li>
+                    <li>Decision making</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section>
+        <h2>Contact Information</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <span class="icon">📧</span>
+                <p><strong>Email</strong></p>
+                <p>sire.ke.sam@gmail.com</p>
+            </div>
+            <div class="contact-card">
+                <span class="icon">📞</span>
+                <p><strong>Phone</strong></p>
+                <p>0788 588 152</p>
+            </div>
+            <div class="contact-card">
+                <span class="icon">📍</span>
+                <p><strong>Location</strong></p>
+                <p>Kireka, Wakiso, Uganda</p>
+            </div>
+            <div class="contact-card">
+                <span class="icon">🌐</span>
+                <p><strong>Portfolio</strong></p>
+                <p>samsmit-reul.github.io/portfolio</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Ahimbisibwe Samuel | Security & IT Professional</p>
+        <p>Last updated: April 2026 | References available upon request</p>
+    </div>
+</footer>
+
+</body>
+</html>
